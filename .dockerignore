@@ -1,0 +1,11 @@
+node_modules
+.git
+.gitignore
+*.md
+.envshare*
+dist
+apps/*/dist
+packages/*/dist
+.DS_Store
+*.log
+

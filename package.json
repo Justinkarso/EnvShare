@@ -1,0 +1,33 @@
+{
+  "name": "envshare",
+  "version": "1.0.0",
+  "description": "🔐 Secure P2P environment variable sharing for teams",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "pnpm run build && pnpm run serve",
+    "dev": "concurrently -k -n \"server,web\" -c \"cyan,magenta\" \"pnpm run dev:server\" \"pnpm run dev:web\"",
+    "dev:server": "pnpm --filter @envshare/server dev",
+    "dev:web": "pnpm --filter @envshare/web dev",
+    "build": "pnpm run build:shared && pnpm run build:web && pnpm run build:server",
+    "build:shared": "pnpm --filter @envshare/shared build",
+    "build:server": "pnpm --filter @envshare/server build",
+    "build:web": "pnpm --filter @envshare/web build",
+    "serve": "pnpm --filter @envshare/server serve",
+    "clean": "rimraf apps/*/dist packages/*/dist",
+    "typecheck": "pnpm -r typecheck",
+    "test:alice": "ENVSHARE_DATA_DIR=./.envshare-alice ENVSHARE_INSTANCE=alice PORT=3847 pnpm --filter @envshare/server serve",
+    "test:bob": "ENVSHARE_DATA_DIR=./.envshare-bob ENVSHARE_INSTANCE=bob PORT=3848 pnpm --filter @envshare/server serve",
+    "test:both": "concurrently -k -n \"alice,bob\" -c \"cyan,magenta\" \"pnpm run test:alice\" \"pnpm run test:bob\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "pnpm@8.14.0"
+}
+
